@@ -163,3 +163,10 @@ function initPage() {
     }
     enhanceAccessibility();
 }
+
+// Back/home buttons inside tool markup. (index.html replaces this while some
+// tools still live there; see assets/js/home.js.)
+function goHome() {
+    const home = document.querySelector('.app-title a');
+    window.location.href = home ? home.getAttribute('href') : 'index.html';
+}

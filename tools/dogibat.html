@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Canine ITP bleeding assessment with site-by-site severity scoring.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>DOGiBAT Score - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-prognostic">Prognostic Calculators</a> ›
+        <span aria-current="page">DOGiBAT Score</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="dogibat" class="calculator-section active">
+            <div class="calc-header">
+                <h2>DOGiBAT Score</h2>
+                <button class="reset-btn" onclick="Calculators.DOGiBAT.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <p class="small-text" style="margin-bottom: 1rem;">Canine ITP Bleeding Assessment Tool. Each category defaults to the lowest grade.</p>
+                <div class="calc-grid">
+                    <div class="form-group">
+                        <label>Skin</label>
+                        <select id="dogibat_skin">
+                            <option value="0">0 - No</option>
+                            <option value="1">1 - Petechiae/ecchymoses at a single site</option>
+                            <option value="2">2 - Petechiae/ecchymoses at &gt;1 anatomic site</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Catheter/venipuncture/other cutaneous bleed</label>
+                        <select id="dogibat_catheter_bleed">
+                            <option value="0">0 - No</option>
+                            <option value="1">1 - Self-limiting and &lt;5 minutes</option>
+                            <option value="2">2 - &gt;5 minutes and/or requires intervention to control</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Oral mucosa</label>
+                        <select id="dogibat_oral_mucosa">
+                            <option value="0">0 - No</option>
+                            <option value="1">1 - Petechiae</option>
+                            <option value="2">2 - Frank hemorrhage</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Intraocular</label>
+                        <select id="dogibat_intraocular">
+                            <option value="0">0 - No</option>
+                            <option value="1">1 - Funduscopic</option>
+                            <option value="2">2 - Hyphema</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Epistaxis</label>
+                        <select id="dogibat_epistaxis">
+                            <option value="0">0 - No</option>
+                            <option value="1">1 - Unilateral and &lt;5 minutes</option>
+                            <option value="2">2 - Bilateral or &gt;5 minutes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Gastrointestinal</label>
+                        <select id="dogibat_gastrointestinal">
+                            <option value="0">0 - Occult blood negative</option>
+                            <option value="1">1 - Occult blood positive</option>
+                            <option value="2">2 - Hematemesis, hematochezia, or melena</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Urinary</label>
+                        <select id="dogibat_urinary">
+                            <option value="0">0 - No</option>
+                            <option value="1">1 - Microscopic (dipstick)</option>
+                            <option value="2">2 - Macroscopic</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pulmonary hemorrhage (suspected/observed)</label>
+                        <select id="dogibat_pulmonary_hemorrhage">
+                            <option value="0">0 - No</option>
+                            <option value="2">2 - Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Intracranial hemorrhage (suspected/observed)</label>
+                        <select id="dogibat_intracranial_hemorrhage">
+                            <option value="0">0 - No</option>
+                            <option value="2">2 - Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="calculate-btn" onclick="Calculators.DOGiBAT.calculate()">Calculate DOGiBAT</button>
+            </div>
+            <div id="dogibat_result" class="result-box hidden">
+                <div class="result-row"><span>DOGiBAT Score:</span><strong id="dogibat_total">--</strong></div>
+                <div class="result-row"><span>Severity:</span><strong id="dogibat_severity">--</strong></div>
+                <div id="dogibat_alert" class="alert-box normal">No active bleeding detected</div>
+                <textarea id="dogibat_text_output" class="text-output-box" readonly></textarea>
+                <button class="copy-btn" onclick="Calculators.DOGiBAT.copy()">Copy Results</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/dogibat.js"></script>
+</body>
+</html>

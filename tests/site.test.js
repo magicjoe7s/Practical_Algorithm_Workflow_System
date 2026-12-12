@@ -22,7 +22,7 @@ test("every tool has a unique id, a known category, and exactly one location", (
 });
 
 test("every listed page exists, and every page in tools/ is listed", () => {
-    const listed = tools.filter(t => t.page).map(t => t.page);
+    const listed = [...new Set(tools.filter(t => t.page).map(t => t.page.split("#")[0]))];
     for (const page of listed) assert.ok(fs.existsSync(page), `${page} is listed but missing`);
     for (const page of toolPages) assert.ok(listed.includes(page), `${page} is not in assets/js/tools.js`);
 });
@@ -31,6 +31,13 @@ test("tools still inside index.html point at sections and blocks that exist", ()
     for (const tool of tools.filter(t => t.section)) {
         assert.match(index, new RegExp(`<section id="${tool.section}"`), `${tool.id}: section ${tool.section} missing`);
         if (tool.block) assert.match(index, new RegExp(`id="${tool.block}"`), `${tool.id}: block ${tool.block} missing`);
+    }
+});
+
+test("links into a page section point at an element that exists", () => {
+    for (const tool of tools.filter(t => t.page && t.page.includes("#"))) {
+        const [file, id] = tool.page.split("#");
+        assert.match(read(file), new RegExp(`id="${id}"`), `${tool.id}: #${id} missing from ${file}`);
     }
 });
 
@@ -60,7 +67,7 @@ test("every page has the same header navigation and the same footer", () => {
 });
 
 test("tool pages have a breadcrumb that matches their category, and a page title", () => {
-    for (const tool of tools.filter(t => t.page)) {
+    for (const tool of tools.filter(t => t.page && !t.page.includes("#"))) {
         const html = read(tool.page);
         const category = categories.find(c => c.key === tool.category);
         assert.match(html, new RegExp(`<a href="\\.\\./index\\.html#cat-${tool.category}">${category.title}</a>`), `${tool.page} breadcrumb category`);

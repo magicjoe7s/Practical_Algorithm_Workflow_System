@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HFNO failure prediction using S/F or P/F ratio and RR.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>ROX Score - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-prognostic">Prognostic Calculators</a> ›
+        <span aria-current="page">ROX Score</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="rox" class="calculator-section active">
+            <div class="calc-header">
+                <h2>ROX Score</h2>
+                <button class="reset-btn" onclick="Calculators.ROX.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <div class="form-group">
+                    <label>Input Mode</label>
+                    <div class="mode-buttons">
+                        <button class="mode-btn" type="button" data-mode="SpO2" onclick="Calculators.ROX.setMode('SpO2')">SpO2</button>
+                        <button class="mode-btn" type="button" data-mode="PaO2" onclick="Calculators.ROX.setMode('PaO2')">PaO2</button>
+                        <button class="mode-btn" type="button" data-mode="Both" onclick="Calculators.ROX.setMode('Both')">Both</button>
+                        <button class="mode-btn" type="button" id="rox_modified_btn" aria-pressed="false" onclick="Calculators.ROX.setModified(!Calculators.ROX.modified)">Modified ROX: Off</button>
+                    </div>
+                    <div class="helper-text">S/F uses SpO2; P/F uses PaO2. Modified ROX (ROX-HR) = ROX ÷ HR × 100.</div>
+                </div>
+
+                <div class="calc-grid">
+                    <div class="form-group" id="rox_spo2_group">
+                        <label>SpO2 (%)</label>
+                        <input type="number" id="rox_spo2" placeholder="e.g. 95">
+                    </div>
+                    <div class="form-group" id="rox_pao2_group">
+                        <label>PaO2 (mmHg)</label>
+                        <input type="number" id="rox_pao2" placeholder="e.g. 80">
+                    </div>
+                    <div class="form-group">
+                        <label>FiO2 (decimal)</label>
+                        <input type="number" id="rox_fio2" step="0.01" placeholder="e.g. 0.6">
+                    </div>
+                    <div class="form-group">
+                        <label>Respiratory rate (breaths/min)</label>
+                        <input type="number" id="rox_rr" placeholder="e.g. 30">
+                    </div>
+                    <div class="form-group hidden" id="rox_hr_group">
+                        <label>Heart rate (beats/min)</label>
+                        <input type="number" id="rox_hr" placeholder="e.g. 120">
+                    </div>
+                </div>
+
+                <div class="inline-row" style="margin-top: 0.5rem;">
+                    <div class="inline-item fixed form-group">
+                        <label>HFNO timeline</label>
+                        <select id="rox_timeline" onchange="Calculators.ROX.toggleCustomHours()">
+                            <option value="0">0 hours (HFNO start)</option>
+                            <option value="3">3 hours</option>
+                            <option value="6">6 hours</option>
+                            <option value="7">7 hours</option>
+                            <option value="12">12 hours</option>
+                            <option value="24">24 hours</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="inline-item custom form-group hidden" id="rox_custom_group">
+                        <label>Custom hours</label>
+                        <input type="number" id="rox_custom_hours" placeholder="e.g. 5">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label><input type="checkbox" id="rox_delta_check" onchange="Calculators.ROX.toggleDelta()"> Include Delta ROX from T0</label>
+                    <div class="helper-text">The 2.08 delta cutoff applies at 6 hours only.</div>
+                </div>
+
+                <div class="calc-grid hidden" id="rox_delta_group">
+                    <div class="form-group">
+                        <label>Previous ROX (T0)</label>
+                        <input type="number" id="rox_prev_rox" placeholder="e.g. 3.2">
+                    </div>
+                </div>
+
+                <button class="calculate-btn" onclick="Calculators.ROX.calculate()">Calculate ROX</button>
+            </div>
+            <div id="rox_result" class="result-box hidden">
+                <textarea id="rox_text_output" class="text-output-box" readonly></textarea>
+                <button class="copy-btn" onclick="Calculators.ROX.copy()">Copy Results</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/rox.js"></script>
+</body>
+</html>
