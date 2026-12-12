@@ -8,7 +8,7 @@ The application is implemented as a self-contained HTML document:
 
 - `index.html` is the current entry point.
 - `veterinary_calculators.html` is a compatibility redirect to the canonical entry point.
-- Most CSS and workflow JavaScript remain embedded in `index.html`; BSA, Fluid Rate, Glasgow, Feline Shock Index, and SOFA calculations now use tested functions in `src/calculators.js`.
+- Most CSS and workflow JavaScript remain embedded in `index.html`; BSA, Fluid Rate, Glasgow, Feline Shock Index, and SOFA calculations now use tested functions in `src/calculators.js`; the math calculators, Fencl, and ROX use tested functions in `src/math.js`.
 - Calculations run locally in the browser.
 - There is no backend, account system, database, network API, or persistent browser storage.
 - Generated text is only transferred outside the page when a user explicitly copies it to the clipboard.
@@ -18,7 +18,8 @@ The current `index.html` exposes these workflow areas:
 - Intake and documentation: informed consent, hospitalization plans, and outpatient medication instructions
 - Nutrition and fluid support
 - Sedation and blood-draw guidance
-- Clinical scoring and calculations: BSA, EDD, APPLE, Glasgow, SOFA, ROX, feline shock index, FENa/FECl, ATT, and DOGiBAT
+- Clinical scoring and calculations: BSA, EDD, APPLE, Glasgow, SOFA, ROX / modified ROX (ROX-HR), feline shock index, FENa/FECl, ATT, and DOGiBAT
+- Math calculators: electrolyte ratios, free water deficit, sodium deficit, Adrogué–Madias, Fencl acid-base with unmeasured anions, blood gas compensation, A–a gradient, bicarbonate supplementation, and N:L ratio + band %
 - Treatment contingencies and Rule of 20 monitoring
 
 ## Run locally
