@@ -23,9 +23,9 @@
     ];
 
     const tools = [
-        { id: "consent", category: "intake", section: "consent", title: "Informed Consent", description: "Generate complication text for informed consent documentation." },
-        { id: "hosplan", category: "intake", section: "hosplan", title: "Hospitalization Plan", description: "Build a treatment and diagnostic plan for hospitalized patients." },
-        { id: "outpatient_meds", category: "intake", section: "outpatient_meds", title: "Outpatient Medications", description: "Generate discharge medication instructions with side effects and timing." },
+        { id: "consent", category: "intake", page: "tools/informed-consent.html", title: "Informed Consent", description: "Generate complication text for informed consent documentation." },
+        { id: "hosplan", category: "intake", page: "tools/hospitalization-plan.html", title: "Hospitalization Plan", description: "Build a treatment and diagnostic plan for hospitalized patients." },
+        { id: "outpatient_meds", category: "intake", page: "tools/outpatient-medications.html", title: "Outpatient Medications", description: "Generate discharge medication instructions with side effects and timing." },
 
         { id: "nutrition_support", category: "hospital", page: "tools/nutrition-support.html", title: "Nutrition Support", description: "Switch between PO feeding and tube feeding workflows in one calculator." },
         { id: "fluids", category: "hospital", page: "tools/fluid-rate.html", title: "Fluid Rate", description: "Calculate maintenance and replacement fluid rates." },

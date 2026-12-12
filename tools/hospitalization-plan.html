@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build a treatment and diagnostic plan for hospitalized patients.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>Hospitalization Plan - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-intake">Intake Tools</a> ›
+        <span aria-current="page">Hospitalization Plan</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="hosplan" class="calculator-section active">
+            <div class="calc-header">
+                <h2>Hospitalization Treatment Plan</h2>
+                <button class="reset-btn" onclick="Calculators.HospPlan.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <div class="selection-toolbar" style="margin-top:0;">
+                    <button class="mini-btn" type="button" onclick="Calculators.HospPlan.applyPreset('standard')">Standard Inpatient Defaults</button>
+                    <button class="mini-btn" type="button" onclick="Calculators.HospPlan.applyPreset('icu')">ICU Defaults</button>
+                    <button class="mini-btn" type="button" onclick="Calculators.HospPlan.setAll(true)">Select All</button>
+                    <button class="mini-btn" type="button" onclick="Calculators.HospPlan.setAll(false)">Clear All</button>
+                </div>
+                <div class="calc-grid">
+                    <div>
+                        <div class="selection-section">
+                            <div class="selection-section-title">
+                                <strong>Treatments</strong>
+                                <span class="selection-count" id="hosplan_treat_count">0 selected</span>
+                            </div>
+                            <div class="selection-toolbar">
+                                <button class="mini-btn" type="button" onclick="Calculators.HospPlan.setGroup('treatments', true)">Select All Treatments</button>
+                                <button class="mini-btn" type="button" onclick="Calculators.HospPlan.setGroup('treatments', false)">Clear Treatments</button>
+                            </div>
+                            <div class="selection-summary" id="hosplan_treat_summary">No treatments selected.</div>
+                        </div>
+                        <div class="selection-section">
+                            <div class="selection-section-title"><strong>Core Supportive Care</strong></div>
+                            <div class="option-grid">
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_hosp" checked><span class="option-tile-body">Hospitalization</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_iv_fluids"><span class="option-tile-body">IV fluids</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_antibiotic"><span class="option-tile-body">Antibiotic therapy</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_pain"><span class="option-tile-body">Pain management</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_antiemetic"><span class="option-tile-body">Antiemetic therapy</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_as_needed" checked><span class="option-tile-body">Treatments as needed</span></label>
+                            </div>
+                        </div>
+                        <div class="selection-section">
+                            <div class="selection-section-title"><strong>Access and Procedures</strong></div>
+                            <div class="option-grid">
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_iv_catheter" checked><span class="option-tile-body">IV catheter placement</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_ng_tube"><span class="option-tile-body">Nasogastric tube placement</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_cvc"><span class="option-tile-body">Central venous catheter placement</span></label>
+                            </div>
+                        </div>
+                        <div class="selection-section">
+                            <div class="selection-section-title"><strong>Respiratory and Advanced Support</strong></div>
+                            <div class="option-grid">
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_oxygen"><span class="option-tile-body">Oxygen supplementation</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_hf_oxygen"><span class="option-tile-body">High flow oxygen</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_mech_vent"><span class="option-tile-body">Mechanical ventilation</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_treat_dialysis"><span class="option-tile-body">Dialysis/hemoperfusion</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Additional treatments (one per line)</label>
+                            <textarea id="hosplan_additional" placeholder="e.g. Tube feeds"></textarea>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="selection-section">
+                            <div class="selection-section-title">
+                                <strong>Diagnostics</strong>
+                                <span class="selection-count" id="hosplan_diag_count">0 selected</span>
+                            </div>
+                            <div class="selection-toolbar">
+                                <button class="mini-btn" type="button" onclick="Calculators.HospPlan.setGroup('diagnostics', true)">Select All Diagnostics</button>
+                                <button class="mini-btn" type="button" onclick="Calculators.HospPlan.setGroup('diagnostics', false)">Clear Diagnostics</button>
+                            </div>
+                            <div class="selection-summary" id="hosplan_diag_summary">No diagnostics selected.</div>
+                        </div>
+                        <div class="selection-section">
+                            <div class="selection-section-title"><strong>Labwork and Monitoring</strong></div>
+                            <div class="option-grid">
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_cbc"><span class="option-tile-body">Complete blood count</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_chemistry"><span class="option-tile-body">Serum chemistry</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_coags"><span class="option-tile-body">Coagulation panel</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_blood_type"><span class="option-tile-body">Blood Typing</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_ua"><span class="option-tile-body">Urinalysis</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_serial" checked><span class="option-tile-body">Serial diagnostics as needed</span></label>
+                            </div>
+                        </div>
+                        <div class="selection-section">
+                            <div class="selection-section-title"><strong>Imaging and Sampling</strong></div>
+                            <div class="option-grid">
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_abd_xray"><span class="option-tile-body">Abdominal radiographs</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_chest_xray"><span class="option-tile-body">Thoracic radiographs</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_ultrasound"><span class="option-tile-body">Abdominal ultrasound</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_ct"><span class="option-tile-body">CT scan</span></label>
+                                <label class="option-tile"><input type="checkbox" id="hosplan_diag_fna"><span class="option-tile-body">Fine needle aspirate</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Miscellaneous tests (one per line)</label>
+                            <textarea id="hosplan_misc" placeholder="e.g. ACTH stimulation test"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Plan to consult service</label>
+                    <input type="text" id="hosplan_consult" placeholder="e.g. Surgery">
+                </div>
+                <div class="form-group">
+                    <label>Transfer service</label>
+                    <input type="text" id="hosplan_transfer" placeholder="e.g. ICU">
+                </div>
+
+                <button class="calculate-btn" onclick="Calculators.HospPlan.generate()">Generate Treatment Plan</button>
+            </div>
+            <div id="hosplan_result" class="result-box hidden">
+                <h3 style="margin-bottom:0.5rem; color:var(--primary);">Treatment Plan</h3>
+                <textarea id="hosplan_text_output" class="text-output-box" readonly></textarea>
+                <button class="copy-btn" onclick="Calculators.HospPlan.copy()">Copy to Clipboard</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/hospitalization-plan.js"></script>
+</body>
+</html>
