@@ -9,6 +9,7 @@ const applicationSources = [
     "additional_calculators.html",
     "src/calculators.js",
     "src/math.js",
+    "assets/js/common.js",
     "src/sepsis.js"
 ].map(file => ({
     file,
