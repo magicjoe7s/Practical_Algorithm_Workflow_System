@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate discharge medication instructions with side effects and timing.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>Outpatient Medications - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-intake">Intake Tools</a> ›
+        <span aria-current="page">Outpatient Medications</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="outpatient_meds" class="calculator-section active">
+            <div class="calc-header">
+                <h2>Outpatient Medications</h2>
+                <button class="reset-btn" onclick="Calculators.OutpatientMeds.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <div class="form-group">
+                    <label>Medication</label>
+                    <select id="out_med_select" onchange="Calculators.OutpatientMeds.onMedChange()">
+                        <option value="Ondansetron">Ondansetron</option>
+                        <option value="Maropitant">Maropitant</option>
+                        <option value="Clavamox">Clavamox</option>
+                        <option value="Prednisone">Prednisone</option>
+                        <option value="Carprofen">Carprofen</option>
+                        <option value="Trazodone">Trazodone</option>
+                        <option value="Gabapentin">Gabapentin</option>
+                        <option value="pimobendan (Vetmedin)">pimobendan (Vetmedin)</option>
+                        <option value="clopidogrel (Plavix)">clopidogrel (Plavix)</option>
+                        <option value="doxycycline">doxycycline</option>
+                        <option value="Psyllium">Psyllium</option>
+                        <option value="Proviable Forte Kit">Proviable Forte Kit</option>
+                        <option value="sucralfate">sucralfate</option>
+                        <option value="Mirtazipine">Mirtazipine</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group hidden" id="out_med_other_group">
+                    <label>Enter Medication Name</label>
+                    <input type="text" id="out_med_other">
+                </div>
+
+                <div id="out_psyllium_group" class="hidden">
+                    <p class="ported-result-note">Enter the patient information to calculate introductory and maintenance psyllium dosing.</p>
+                    <div class="calc-grid">
+                        <div class="form-group">
+                            <label for="out_psyllium_species">Species</label>
+                            <select id="out_psyllium_species">
+                                <option value="Dog">Dog</option>
+                                <option value="Cat">Cat</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="out_psyllium_weight">Weight (kg)</label>
+                            <input id="out_psyllium_weight" type="number" min="0.1" step="0.1" placeholder="e.g. 12.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-grid" id="out_conc_grid">
+                    <div class="form-group" id="out_conc_group">
+                        <label id="out_conc_label">Concentration</label>
+                        <div class="inline-row">
+                            <div class="inline-item">
+                                <input type="text" id="out_conc_value" placeholder="e.g. 8">
+                            </div>
+                            <div class="inline-item fixed">
+                                <select id="out_conc_unit">
+                                    <option value="mg">mg</option>
+                                    <option value="mg/ml">mg/ml</option>
+                                    <option value="tablespoons">tablespoons</option>
+                                    <option value="gram">gram</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group hidden" id="out_proviable_paste_group">
+                        <label>Paste mL per dose</label>
+                        <input type="text" id="out_proviable_paste_ml" placeholder="e.g. 3-4">
+                    </div>
+                </div>
+
+                <div class="calc-grid" id="out_dose_freq_group">
+                    <div class="form-group">
+                        <label>Dose per Administration</label>
+                        <div class="inline-row">
+                            <div class="inline-item">
+                                <input type="text" id="out_dose_amount" placeholder="e.g. 1">
+                            </div>
+                            <div class="inline-item fixed">
+                                <select id="out_dose_unit">
+                                    <option value="tablet(s)">tablet(s)</option>
+                                    <option value="capsule(s)">capsule(s)</option>
+                                    <option value="ml(s)">ml(s)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Times per Day</label>
+                        <input type="text" id="out_frequency" placeholder="e.g. 2-3">
+                    </div>
+                </div>
+
+                <div class="calc-grid" id="out_duration_group">
+                    <div class="form-group">
+                        <label>Duration (days)</label>
+                        <input type="number" id="out_duration" placeholder="e.g. 7">
+                    </div>
+                    <div class="form-group">
+                        <label>Options</label>
+                        <div class="checklist">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="out_until_directed" onchange="Calculators.OutpatientMeds.toggleDuration()">
+                                Until Directed
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="out_until_gone" onchange="Calculators.OutpatientMeds.toggleDuration()">
+                                Until Gone
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="out_next_dose_group">
+                    <label>Next Dose Due</label>
+                    <input type="text" id="out_next_dose" placeholder="e.g. 8 PM">
+                </div>
+
+                <div class="form-group" id="out_side_effects_group">
+                    <label>Side Effects / Notes</label>
+                    <textarea id="out_side_effects" readonly></textarea>
+                </div>
+
+                <button class="calculate-btn" onclick="Calculators.OutpatientMeds.generate()">Generate</button>
+            </div>
+
+            <div id="out_med_result" class="result-box hidden">
+                <h3 style="margin-bottom:0.5rem; color:var(--primary);">Medication Instructions</h3>
+                <p class="small-text" style="color:var(--text-muted); margin-bottom:0.5rem;">Copy the text below:</p>
+                <textarea id="out_med_text_output" class="text-output-box" readonly></textarea>
+                <button class="copy-btn" onclick="Calculators.OutpatientMeds.copy()">Copy to Clipboard</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/outpatient-medications.js"></script>
+</body>
+</html>

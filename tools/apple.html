@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acute Patient Physiologic and Laboratory Evaluation (Fast &amp; Full models).">
+    <meta name="theme-color" content="#1B5E20">
+    <title>APPLE Score - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-prognostic">Prognostic Calculators</a> ›
+        <span aria-current="page">APPLE Score</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="apple" class="calculator-section active">
+            <div class="calc-header">
+                <h2>APPLE Score</h2>
+                <button class="reset-btn" onclick="Calculators.APPLE.reset()">Reset</button>
+            </div>
+            
+            <div class="form-group">
+                <div class="radio-group">
+                    <label><input type="radio" name="apple_mode" value="fast" checked onchange="Calculators.APPLE.toggleMode()"> APPLE Fast</label>
+                    <label><input type="radio" name="apple_mode" value="full" onchange="Calculators.APPLE.toggleMode()"> APPLE Full</label>
+                </div>
+            </div>
+
+            <!-- APPLE FAST FORM -->
+            <div class="calc-form" id="apple_form_fast">
+                <div class="form-group">
+                    <label>Mentation Score (0-4)</label>
+                    <select id="apple_fast_mentation">
+                        <option value="0">0 - Normal</option>
+                        <option value="1">1 - Depressed/Lethargic</option>
+                        <option value="2">2 - Obtunded</option>
+                        <option value="3">3 - Stuporous</option>
+                        <option value="4">4 - Comatose/Seizure</option>
+                    </select>
+                </div>
+                <div class="calc-grid">
+                    <div class="form-group">
+                        <label>Glucose (mg/dL)</label>
+                        <input type="number" id="apple_fast_glucose" placeholder="e.g. 100">
+                    </div>
+                    <div class="form-group">
+                        <label>Albumin (g/dL)</label>
+                        <input type="number" id="apple_fast_albumin" step="0.1" placeholder="e.g. 3.0">
+                    </div>
+                    <div class="form-group">
+                        <label>Lactate (mmol/L)</label>
+                        <input type="number" id="apple_fast_lactate" step="0.1" placeholder="e.g. 1.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Platelet Count (x10^9/L)</label>
+                        <input type="number" id="apple_fast_platelet" placeholder="e.g. 200">
+                    </div>
+                </div>
+                <button class="calculate-btn" onclick="Calculators.APPLE.calculate()">Calculate APPLEfast</button>
+            </div>
+            
+            <!-- APPLE FULL FORM -->
+            <div id="apple_form_full" class="calc-form hidden">
+                <div class="calc-grid">
+                    <div class="form-group">
+                        <label>Creatinine (mg/dL)</label>
+                        <input type="number" id="apple_full_creat" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>WBC (x10^9/L)</label>
+                        <input type="number" id="apple_full_wbc" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Albumin (g/dL)</label>
+                        <input type="number" id="apple_full_albumin" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>SpO₂ (%)</label>
+                        <input type="number" id="apple_full_spo2" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Bilirubin (mg/dL)</label>
+                        <input type="number" id="apple_full_bili" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Resp Rate (bpm)</label>
+                        <input type="number" id="apple_full_rr" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Age (years)</label>
+                        <input type="number" id="apple_full_age" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Lactate (mmol/L)</label>
+                        <input type="number" id="apple_full_lactate" step="0.1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Mentation Score (0-4)</label>
+                    <select id="apple_full_mentation">
+                        <option value="0">0 - Alert and Responsive</option>
+                        <option value="1">1 - Depressed/Lethargic</option>
+                        <option value="2">2 - Obtunded</option>
+                        <option value="3">3 - Stuporous</option>
+                        <option value="4">4 - Comatose</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fluid Score (0-2)</label>
+                    <select id="apple_full_fluid">
+                        <option value="0">0 - None (<5% Dehyd)</option>
+                        <option value="1">1 - SQ Fluids (Mild Dehyd)</option>
+                        <option value="2">2 - IV Fluids (Mod/Severe/Shock)</option>
+                    </select>
+                </div>
+                <button class="calculate-btn" onclick="Calculators.APPLE.calculate()">Calculate APPLEfull</button>
+            </div>
+
+            <div id="apple_result" class="result-box hidden">
+                <div class="result-row"><span>Score:</span><strong id="apple_score_val">--</strong></div>
+                <div class="result-row"><span>Est. Mortality:</span><strong id="apple_mortality_val">--</strong></div>
+                <p class="small-text" id="apple_prognosis_text" style="text-align:right; margin-top:0.25rem;"></p>
+                <button class="copy-btn" onclick="Calculators.APPLE.copy()">Copy Results</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/apple.js"></script>
+</body>
+</html>

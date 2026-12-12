@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sequential Organ Failure Assessment for sepsis.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>SOFA Score - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-prognostic">Prognostic Calculators</a> ›
+        <span aria-current="page">SOFA Score</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="sofa" class="calculator-section active">
+            <div class="calc-header">
+                <h2>SOFA Score (Dog)</h2>
+                <button class="reset-btn" onclick="Calculators.SOFA.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <div class="calc-grid">
+                    <div class="form-group">
+                        <label>Respiratory (PaO2/FiO2)</label>
+                        <select id="sofa_resp">
+                            <option value="0">≥ 400 (0 pts)</option>
+                            <option value="1">&lt; 400 (1 pt)</option>
+                            <option value="2">&lt; 300 (2 pts)</option>
+                            <option value="3">&lt; 200 (3 pts)</option>
+                            <option value="4">&lt; 100 (4 pts)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Coagulation (Platelets x10^3)</label>
+                        <select id="sofa_coag">
+                            <option value="0">≥ 200 (0 pts)</option>
+                            <option value="1">&lt; 200 (1 pt)</option>
+                            <option value="2">&lt; 150 (2 pts)</option>
+                            <option value="3">&lt; 100 (3 pts)</option>
+                            <option value="4">&lt; 50 (4 pts)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Liver (Bilirubin mg/dL)</label>
+                        <select id="sofa_liver">
+                            <option value="0">&lt; 1.2 (0 pts)</option>
+                            <option value="1">1.2 - 1.9 (1 pt)</option>
+                            <option value="2">2.0 - 5.9 (2 pts)</option>
+                            <option value="3">6.0 - 11.9 (3 pts)</option>
+                            <option value="4">&gt; 12.0 (4 pts)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>CV (MAP or Pressors)</label>
+                        <select id="sofa_cv">
+                            <option value="0">MAP ≥ 70 (0 pts)</option>
+                            <option value="1">MAP &lt; 70 (1 pt)</option>
+                            <option value="2">Dopamine &le; 5 (2 pts)</option>
+                            <option value="3">Dopamine &gt; 5 (3 pts)</option>
+                            <option value="4">Dopamine &gt; 15 (4 pts)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>CNS (Glasgow Score)</label>
+                        <select id="sofa_cns">
+                            <option value="0">GCS 15-18 (0 pts)</option>
+                            <option value="1">GCS 13-14 (1 pt)</option>
+                            <option value="2">GCS 10-12 (2 pts)</option>
+                            <option value="3">GCS 6-9 (3 pts)</option>
+                            <option value="4">GCS &lt; 6 (4 pts)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Renal (Creatinine mg/dL)</label>
+                        <select id="sofa_renal">
+                            <option value="0">&lt; 1.2 (0 pts)</option>
+                            <option value="1">1.2 - 1.9 (1 pt)</option>
+                            <option value="2">2.0 - 3.4 (2 pts)</option>
+                            <option value="3">3.5 - 4.9 (3 pts)</option>
+                            <option value="4">&gt; 5.0 (4 pts)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="calculate-btn" onclick="Calculators.SOFA.calculate()">Calculate SOFA</button>
+            </div>
+            <div id="sofa_result" class="result-box hidden">
+                <div class="result-row"><span>Total Score:</span><strong id="sofa_total">-- / 24</strong></div>
+                <button class="copy-btn" onclick="Calculators.SOFA.copy()">Copy Results</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/sofa.js"></script>
+</body>
+</html>

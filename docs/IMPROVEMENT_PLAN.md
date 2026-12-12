@@ -28,7 +28,15 @@ This plan proposes an incremental path that improves clinical safety, maintainab
 9. **There is no automated quality gate.** The repository has no linting, formatting, tests, or continuous integration checks.
 10. **A static public deployment provides no access control.** If restricted access becomes a requirement, it must be provided by a trusted hosting/authentication layer rather than client-side hiding.
 
+## Status (version 1.6.0)
+
+PAWS is now a plain multi-page static site: a home page (`index.html`) built from one tool list (`assets/js/tools.js`), one page per tool in `tools/`, shared styles in `assets/css/paws.css`, shared page code in `assets/js/common.js`, and each tool's behaviour in `assets/js/pages/`. Classic scripts are used rather than ES modules so pages still open directly from disk. Site tests guard the shared header and footer, links, and page wiring. See the README for the layout and how to add a tool.
+
+Remaining Phase 2 work: move clinical logic still inside page scripts (nutrition, sedation, blood draw, EDD, APPLE, ATT, DOGiBAT, treatment contingencies, documentation builders) into tested functions in `src/`, and consolidate validation.
+
 ## Recommended target structure
+
+The original proposal is kept below for reference; the implemented layout is described in the status above.
 
 A lightweight static architecture can preserve the current deployment model:
 

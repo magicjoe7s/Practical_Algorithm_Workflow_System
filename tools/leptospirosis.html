@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ACVIM clinical, probable, and confirmed case definition.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>Leptospirosis Criteria - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-prognostic">Prognostic Calculators</a> ›
+        <span aria-current="page">Leptospirosis Criteria</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="lepto" class="calculator-section active"><div class="calc-header"><h2>ACVIM Leptospirosis Case Definition</h2><button class="reset-btn" onclick="Calculators.AHK.reset('lepto')">Reset</button></div><div class="calc-form ported-form" id="lepto_form"></div><div id="lepto_result" class="result-box hidden"><h3 class="ported-result-title">Leptospirosis Classification</h3><textarea id="lepto_output" class="text-output-box" readonly></textarea><button class="copy-btn" onclick="Calculators.AHK.copy('lepto',this)">Copy Results</button></div></section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/reference-scores.js"></script>
+</body>
+</html>

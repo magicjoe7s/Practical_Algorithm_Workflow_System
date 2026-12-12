@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate complication text for informed consent documentation.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>Informed Consent - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-intake">Intake Tools</a> ›
+        <span aria-current="page">Informed Consent</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="consent" class="calculator-section active">
+            <div class="calc-header">
+                <h2>Informed Consent Complications</h2>
+                <button class="reset-btn" onclick="Calculators.Consent.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <div class="form-group">
+                    <label>Select complications</label>
+                    <div class="selection-toolbar">
+                        <button class="mini-btn" type="button" onclick="Calculators.Consent.applyPreset('recommended')">Recommended Defaults</button>
+                        <button class="mini-btn" type="button" onclick="Calculators.Consent.setAll(true)">Select All</button>
+                        <button class="mini-btn" type="button" onclick="Calculators.Consent.setAll(false)">Clear All</button>
+                    </div>
+                    <div class="selection-section">
+                        <div class="selection-section-title">
+                            <strong>Current Selection</strong>
+                            <span class="selection-count" id="consent_count">0 selected</span>
+                        </div>
+                        <div class="selection-summary" id="consent_summary">No complications selected.</div>
+                    </div>
+                    <div class="selection-section">
+                        <div class="selection-section-title"><strong>Diagnostics and Core Hospital Risks</strong></div>
+                        <div class="option-grid">
+                            <label class="option-tile"><input type="checkbox" id="consent_test" checked><span class="option-tile-body">Diagnostic Tests</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_sedation" checked><span class="option-tile-body">Sedation and Anesthesia</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_hospitalization"><span class="option-tile-body">Hospitalization</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_transfusion"><span class="option-tile-body">Blood and Plasma Transfusions</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_vomiting"><span class="option-tile-body">Emesis</span></label>
+                        </div>
+                    </div>
+                    <div class="selection-section">
+                        <div class="selection-section-title"><strong>Procedures, Tubes, and Catheters</strong></div>
+                        <div class="option-grid">
+                            <label class="option-tile"><input type="checkbox" id="consent_fna"><span class="option-tile-body">Fine Needle Aspirates</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_ucath"><span class="option-tile-body">Cystoscopy and Urethral Catheterization</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_surgery"><span class="option-tile-body">Surgical Procedures</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_ngt"><span class="option-tile-body">Nasogastric Tube Placement</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_chest_tube"><span class="option-tile-body">Chest Tube Placement</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_long_line"><span class="option-tile-body">Central Catheter Placement</span></label>
+                        </div>
+                    </div>
+                    <div class="selection-section">
+                        <div class="selection-section-title"><strong>Respiratory and Advanced Support</strong></div>
+                        <div class="option-grid">
+                            <label class="option-tile"><input type="checkbox" id="consent_hfno"><span class="option-tile-body">High Flow Nasal Oxygen</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_ventilation"><span class="option-tile-body">Mechanical Ventilation</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_ect"><span class="option-tile-body">Dialysis and Hemoperfusion</span></label>
+                            <label class="option-tile"><input type="checkbox" id="consent_ile"><span class="option-tile-body">Intralipid Therapy</span></label>
+                        </div>
+                    </div>
+                    <div class="selection-section">
+                        <div class="selection-section-title"><strong>Patient-Specific Risk Modifier</strong></div>
+                        <div class="option-grid">
+                            <label class="option-tile"><input type="checkbox" id="consent_brachy"><span class="option-tile-body">Brachycephaly</span></label>
+                        </div>
+                    </div>
+                </div>
+                <button class="calculate-btn" onclick="Calculators.Consent.generate()">Generate Consent Text</button>
+            </div>
+            <div id="consent_result" class="result-box hidden">
+                <h3 style="margin-bottom:0.5rem; color:var(--primary);">Consent Text</h3>
+                <textarea id="consent_text_output" class="text-output-box" readonly></textarea>
+                <button class="copy-btn" onclick="Calculators.Consent.copy()">Copy to Clipboard</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/informed-consent.js"></script>
+</body>
+</html>

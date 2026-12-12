@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate safe blood draw limits and estimate cumulative blood loss from testing.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>Blood Draw Volume - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-hospital">Calculators for Hospitalized Patients</a> ›
+        <span aria-current="page">Blood Draw Volume</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="vampire" class="calculator-section active">
+            <div class="calc-header">
+                <h2>Blood Draw Volume Calculator</h2>
+                <button class="reset-btn" onclick="Calculators.Vampire.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <div class="calc-grid">
+                    <div class="form-group">
+                        <label>Species</label>
+                        <select id="vamp_species">
+                            <option value="Dog">Dog</option>
+                            <option value="Cat">Cat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="vamp_weight" placeholder="e.g. 3.68" step="0.01">
+                    </div>
+                </div>
+
+                <div class="subsection-card" style="margin-top:1rem;">
+                    <h3 style="margin-top:0;">Blood Loss Estimator</h3>
+                    <div class="helper-text" style="margin-top:0;">Optional: estimate sample volume removed from repeated testing.</div>
+                    <div class="calc-grid" style="margin-top:1rem;">
+                        <div class="form-group">
+                            <label>CBC/Chemistry Runs</label>
+                            <input type="number" id="vamp_cbc_runs" placeholder="e.g. 3" step="1" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Blood Gas Runs</label>
+                            <input type="number" id="vamp_gas_runs" placeholder="e.g. 2" step="1" min="0">
+                        </div>
+                    </div>
+                    <div class="checklist">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="vamp_vector_panel">
+                            Vector borne panel
+                        </label>
+                    </div>
+                </div>
+
+                <button class="calculate-btn" onclick="Calculators.Vampire.calculate()">Calculate Safe Volumes</button>
+            </div>
+
+            <div id="vamp_result" class="result-box hidden">
+                <h3 style="margin-bottom:0.5rem; color:var(--primary);">Safe Blood Volumes</h3>
+                <textarea id="vamp_text_output" class="text-output-box" readonly></textarea>
+                <button class="copy-btn" onclick="Calculators.Vampire.copy()">Copy Results</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/blood-draw-volume.js"></script>
+</body>
+</html>

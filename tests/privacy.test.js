@@ -4,11 +4,16 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const repositoryRoot = path.resolve(__dirname, "..");
+const listFiles = (dir, ext) => fs.readdirSync(path.join(repositoryRoot, dir), { recursive: true })
+    .map(f => String(f).replace(/\\/g, "/"))
+    .filter(f => f.endsWith(ext))
+    .map(f => `${dir}/${f}`);
 const applicationSources = [
     "index.html",
     "additional_calculators.html",
-    "src/calculators.js",
-    "src/sepsis.js"
+    ...listFiles("tools", ".html"),
+    ...listFiles("src", ".js"),
+    ...listFiles("assets/js", ".js")
 ].map(file => ({
     file,
     content: fs.readFileSync(path.join(repositoryRoot, file), "utf8")
@@ -37,9 +42,11 @@ test("application sources contain no network or persistent-storage primitives", 
 });
 
 test("the application has no submitting forms", () => {
-    const html = fs.readFileSync(path.join(repositoryRoot, "index.html"), "utf8");
-    assert.doesNotMatch(html, /<form\b/i);
-    assert.doesNotMatch(html, /\baction\s*=/i);
+    for (const file of ["index.html", ...listFiles("tools", ".html")]) {
+        const html = fs.readFileSync(path.join(repositoryRoot, file), "utf8");
+        assert.doesNotMatch(html, /<form\b/i, `${file} has a form`);
+        assert.doesNotMatch(html, /\baction\s*=/i, `${file} has a form action`);
+    }
 });
 
 test("the local-only privacy notice remains visible", () => {

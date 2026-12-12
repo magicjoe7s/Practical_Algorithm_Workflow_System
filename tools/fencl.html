@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fencl corrections (canine) and unmeasured anions from SBE.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>Fencl Acid-Base - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-math">Math Calculators</a> ›
+        <span aria-current="page">Fencl Acid-Base</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="fencl" class="calculator-section active">
+            <div class="calc-header">
+                <h2>Fencl Acid-Base Calculator (Canine)</h2>
+                <button class="reset-btn" onclick="Calculators.FENCL.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <p class="ported-result-note">Fencl approach for base excess contributors (dogs only). Unmeasured anions = SBE − total Fencl correction.</p>
+                <div class="calc-grid">
+                    <div class="form-group">
+                        <label>Standard base excess (SBE, mmol/L)</label>
+                        <input type="number" id="fencl_sbe" step="0.1" placeholder="e.g. -12">
+                    </div>
+                    <div class="form-group">
+                        <label>Sodium (Na, mmol/L)</label>
+                        <input type="number" id="fencl_na" step="0.01" placeholder="Ref 148">
+                    </div>
+                    <div class="form-group">
+                        <label>Chloride (Cl, mmol/L)</label>
+                        <input type="number" id="fencl_cl" step="0.01" placeholder="Ref 111">
+                    </div>
+                    <div class="form-group">
+                        <label>Phosphorus (Ph, mg/dL)</label>
+                        <input type="number" id="fencl_ph" step="0.001" placeholder="Ref 3.95">
+                    </div>
+                    <div class="form-group">
+                        <label>Lactate (Lac, mmol/L)</label>
+                        <input type="number" id="fencl_lac" step="0.01" placeholder="e.g. 2.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Albumin (Alb, g/dL)</label>
+                        <input type="number" id="fencl_alb" step="0.01" placeholder="Ref 3.75">
+                    </div>
+                </div>
+                <button class="calculate-btn" onclick="Calculators.FENCL.calculate()">Calculate Unmeasured Anions</button>
+            </div>
+            <div id="fencl_result" class="result-box hidden">
+                <h3 class="ported-result-title" id="fencl_headline"></h3>
+                <p class="ported-result-note">The total Fencl correction is the part of the base excess explained by the measured values (free water/sodium, chloride, phosphorus, lactate, albumin). A negative unmeasured-anion result means unmeasured anions (e.g. ketoacids, uremic acids, ethylene glycol metabolites) are contributing to the acidosis; the more negative, the larger their effect. A result near 0 means the measured values account for the SBE.</p>
+                <textarea id="fencl_text_output" class="text-output-box" readonly></textarea>
+                <button class="copy-btn" id="fencl_copy_summary" onclick="Calculators.FENCL.copy(this)">Copy Unmeasured Anions</button>
+                <button class="copy-btn" onclick="Calculators.FENCL.copyDetails(this)">Copy Detailed Calculation</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/fencl.js"></script>
+</body>
+</html>

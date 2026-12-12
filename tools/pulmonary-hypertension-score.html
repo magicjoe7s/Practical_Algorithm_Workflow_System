@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Score five focused cardiac ultrasound domains using clearly defined findings.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>Pulmonary Hypertension Score - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-hospital">Calculators for Hospitalized Patients</a> ›
+        <span aria-current="page">Pulmonary Hypertension Score</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="phs" class="calculator-section active"><div class="calc-header"><h2>Pulmonary Hypertension Score</h2><button class="reset-btn" onclick="Calculators.AHK.reset('phs')">Reset</button></div><div class="calc-form ported-form"><p class="ported-result-note">Select the finding that best matches each focused cardiac ultrasound domain. Each choice shows its point value.</p><div id="phs_form"></div></div><div id="phs_result" class="result-box hidden"><h3 class="ported-result-title">Pulmonary Hypertension Result</h3><textarea id="phs_output" class="text-output-box" readonly></textarea><button class="copy-btn" onclick="Calculators.AHK.copy('phs',this)">Copy Results</button></div></section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/reference-scores.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modified scale for assessing level of consciousness.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>Glasgow Coma Scale - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-prognostic">Prognostic Calculators</a> ›
+        <span aria-current="page">Glasgow Coma Scale</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="glasgow" class="calculator-section active">
+            <div class="calc-header">
+                <h2>Modified Glasgow Coma Scale</h2>
+                <button class="reset-btn" onclick="Calculators.Glasgow.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <div class="form-group">
+                    <label>Motor Activity</label>
+                    <select id="gcs_motor">
+                        <option value="6">6 - Normal gait, normal reflexes</option>
+                        <option value="5">5 - Hemiparesis/Tetraparesis/Decerebrate</option>
+                        <option value="4">4 - Recumbent, intermittent extensor rigidity</option>
+                        <option value="3">3 - Recumbent, constant extensor rigidity</option>
+                        <option value="2">2 - Constant extensor rigidity w/ opisthotonus</option>
+                        <option value="1">1 - Hypotonia, depressed/absent reflexes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Brainstem Reflexes</label>
+                    <select id="gcs_brain">
+                        <option value="6">6 - Normal PLR & oculocephalic</option>
+                        <option value="5">5 - Slow PLR, normal/reduced oculocephalic</option>
+                        <option value="4">4 - Bilateral unresponsive miosis</option>
+                        <option value="3">3 - Pinpoint pupils, reduced oculocephalic</option>
+                        <option value="2">2 - Unilateral unresponsive mydriasis</option>
+                        <option value="1">1 - Bilateral unresponsive mydriasis</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Level of Consciousness</label>
+                    <select id="gcs_loc">
+                        <option value="6">6 - Periods of alertness, responsive</option>
+                        <option value="5">5 - Depression/delirium, responsive</option>
+                        <option value="4">4 - Semicomatose, responsive to visual</option>
+                        <option value="3">3 - Semicomatose, responsive to audio</option>
+                        <option value="2">2 - Semicomatose, responsive to noxious</option>
+                        <option value="1">1 - Comatose, unresponsive</option>
+                    </select>
+                </div>
+                <button class="calculate-btn" onclick="Calculators.Glasgow.calculate()">Calculate Score</button>
+            </div>
+            <div id="gcs_result" class="result-box hidden">
+                <div class="result-row"><span>Total Score:</span><strong id="gcs_total">-- / 18</strong></div>
+                <div id="gcs_prognosis" class="alert-box"></div>
+                <button class="copy-btn" onclick="Calculators.Glasgow.copy()">Copy Results</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/glasgow.js"></script>
+</body>
+</html>
