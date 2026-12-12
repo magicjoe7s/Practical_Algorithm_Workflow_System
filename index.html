@@ -13,9 +13,16 @@
 
     <header class="app-header">
         <div class="header-left">
-            <button id="back-home" class="back-btn hidden" onclick="goHome()">← Home</button>
-            <h1 class="app-title">NCSU (Network for Clinical Support &amp; Utility)</h1>
+            <a id="back-home" class="back-btn hidden" href="#home">← Home</a>
+            <h1 class="app-title"><a href="index.html">NCSU (Network for Clinical Support &amp; Utility)</a></h1>
         </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="#cat-intake">Intake</a>
+            <a href="#cat-hospital">Hospital</a>
+            <a href="#cat-treatment">Treatment</a>
+            <a href="#cat-prognostic">Prognostic</a>
+            <a href="#cat-math">Math</a>
+        </nav>
     </header>
 
     <main id="content-area">
@@ -36,170 +43,8 @@
                 <p id="tool_search_empty" class="search-empty hidden">No tools match that search.</p>
             </div>
             
-            <div class="home-section">
-                <div class="home-section-title">Intake Tools</div>
-                <div class="home-grid">
-                    <div class="tool-card" onclick="switchTab('consent')">
-                        <h3>Informed Consent</h3>
-                        <p>Generate complication text for informed consent documentation.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('hosplan')">
-                        <h3>Hospitalization Plan</h3>
-                        <p>Build a treatment and diagnostic plan for hospitalized patients.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('outpatient_meds')">
-                        <h3>Outpatient Medications</h3>
-                        <p>Generate discharge medication instructions with side effects and timing.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="home-section">
-                <div class="home-section-title">Calculators for Hospitalized Patients</div>
-                <div class="home-grid">
-                    <div class="tool-card" onclick="switchTab('nutrition_support')">
-                        <h3>Nutrition Support</h3>
-                        <p>Switch between PO feeding and tube feeding workflows in one calculator.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('fluids')">
-                        <h3>Fluid Rate</h3>
-                        <p>Calculate maintenance and replacement fluid rates.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('sedation')">
-                        <h3>Sedation Protocol</h3>
-                        <p>Generate weight-based sedation protocols with mg/mcg totals.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('vampire')">
-                        <h3>Blood Draw Volume</h3>
-                        <p>Calculate safe blood draw limits and estimate cumulative blood loss from testing.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('bsa')">
-                        <h3>BSA Calculator</h3>
-                        <p>Estimate body surface area by species and weight, with quick chart lookup.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('edd')">
-                        <h3>EDD (LVDd)</h3>
-                        <p>Estimate normal LVDd range by weight (optional measured EDD).</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('phs')">
-                        <h3>Pulmonary Hypertension Score</h3>
-                        <p>Score five focused cardiac ultrasound domains using clearly defined findings.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="home-section">
-                <div class="home-section-title">Treatment Sheet Contingencies</div>
-                <div class="home-grid">
-                    <div class="tool-card" onclick="switchTab('treatment_contingencies')">
-                        <h3>Treatment Sheet Contingencies</h3>
-                        <p>Insulin, potassium, pressor, and heparin CRI protocols.</p>
-                    </div>
-                    <div class="tool-card" onclick="openTreatmentBlock('tx_insulin')">
-                        <h3>Insulin Monitoring</h3>
-                        <p>Open insulin monitoring protocols directly.</p>
-                    </div>
-                    <div class="tool-card" onclick="openTreatmentBlock('tx_potassium_table')">
-                        <h3>Potassium Table</h3>
-                        <p>Jump straight to the potassium supplementation reference table.</p>
-                    </div>
-                    <div class="tool-card" onclick="openTreatmentBlock('tx_potassium_calc')">
-                        <h3>Potassium Calculator</h3>
-                        <p>Open the potassium supplementation calculator directly.</p>
-                    </div>
-                    <div class="tool-card" onclick="openTreatmentBlock('tx_pressor')">
-                        <h3>Pressor Monitoring</h3>
-                        <p>Jump to the norepinephrine sliding-scale instructions.</p>
-                    </div>
-                    <div class="tool-card" onclick="openTreatmentBlock('tx_amlodipine')">
-                        <h3>Amlodipine Loading</h3>
-                        <p>Open the hypertension loading and maintenance guidance.</p>
-                    </div>
-                    <div class="tool-card" onclick="openTreatmentBlock('tx_heparin')">
-                        <h3>Heparin CRI</h3>
-                        <p>Jump directly to the heparin titration protocol.</p>
-                    </div>
-                    <div class="tool-card" onclick="openTreatmentBlock('tx_urine_output')">
-                        <h3>Urine Output</h3>
-                        <p>Open the urine output contingency and prompt for the interval.</p>
-                    </div>
-                    <div class="tool-card" onclick="openTreatmentBlock('tx_pain_score')">
-                        <h3>Pain Score</h3>
-                        <p>Jump directly to the pain score contingency.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="home-section">
-                <div class="home-section-title">Prognostic Calculators</div>
-                <div class="home-grid">
-                    <div class="tool-card" onclick="switchTab('caps')"><h3>CAPS / sCAPS</h3><p>Canine acute pancreatitis severity scoring.</p></div>
-                    <div class="tool-card" onclick="switchTab('snakebite')"><h3>Snake Bite Severity</h3><p>Six-domain envenomation severity assessment.</p></div>
-                    <div class="tool-card" onclick="switchTab('sirs')"><h3>SIRS</h3><p>Species-specific canine and feline SIRS screening.</p></div>
-                    <div class="tool-card" onclick="switchTab('compass')"><h3>COMPASS Heat Illness</h3><p>Canine heat-related illness grading and temperature modifier.</p></div>
-                    <div class="tool-card" onclick="switchTab('lepto')"><h3>Leptospirosis Criteria</h3><p>ACVIM clinical, probable, and confirmed case definition.</p></div>
-                    <div class="tool-card" onclick="switchTab('duke')"><h3>Modified Duke Criteria</h3><p>Definite, possible, or rejected endocarditis classification.</p></div>
-                    <div class="tool-card" onclick="switchTab('sepsis')"><h3>Sepsis Assessment</h3><p>Eight-system organ dysfunction and septic-shock concern.</p></div>
-                    <div class="tool-card" onclick="switchTab('apple')">
-                        <h3>APPLE Score</h3>
-                        <p>Acute Patient Physiologic and Laboratory Evaluation (Fast & Full models).</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('glasgow')">
-                        <h3>Glasgow Coma Scale</h3>
-                        <p>Modified scale for assessing level of consciousness.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('sofa')">
-                        <h3>SOFA Score</h3>
-                        <p>Sequential Organ Failure Assessment for sepsis.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('rox')">
-                        <h3>ROX Score</h3>
-                        <p>HFNO failure prediction using S/F or P/F ratio and RR.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('fsi')">
-                        <h3>Feline Shock Index</h3>
-                        <p>Evaluate shock status in cats (HR/SBP).</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('att')">
-                        <h3>Animal Trauma Triage</h3>
-                        <p>Score perfusion, cardiac, respiratory, and other systems.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('dogibat')">
-                        <h3>DOGiBAT Score</h3>
-                        <p>Canine ITP bleeding assessment with site-by-site severity scoring.</p>
-                    </div>
-                    <div class="tool-card" onclick="switchTab('rule_of_20')">
-                        <h3>Kirby's Rule of 20</h3>
-                        <p>Checklist for critical care patient review.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="home-section">
-                <div class="home-section-title">Math Calculators</div>
-                <div class="home-grid">
-                    <div class="tool-card" onclick="switchTab('math_lytes')"><h3>Electrolyte Ratios</h3><p>Cl:Na ratio, corrected Cl, Na:K, Ca:Phos ratio, and Ca x P product.</p></div>
-                    <div class="tool-card" onclick="switchTab('math_freewater')"><h3>Free Water Deficit</h3><p>Free water deficit from body weight and serum sodium.</p></div>
-                    <div class="tool-card" onclick="switchTab('math_nadeficit')"><h3>Sodium Deficit</h3><p>24-hour and total sodium deficit for hyponatremia.</p></div>
-                    <div class="tool-card" onclick="switchTab('math_adrogue')"><h3>Adrogué–Madias</h3><p>Expected change in serum Na per liter of infusate.</p></div>
-                    <div class="tool-card" onclick="switchTab('fencl')"><h3>Fencl Acid-Base</h3><p>Fencl corrections (canine) and unmeasured anions from SBE.</p></div>
-                    <div class="tool-card" onclick="switchTab('math_compensation')"><h3>Blood Gas Compensation</h3><p>Expected canine metabolic or respiratory compensation.</p></div>
-                    <div class="tool-card" onclick="switchTab('math_aa')"><h3>A–a Gradient</h3><p>Alveolar PAO₂ and alveolar–arterial oxygen gradient.</p></div>
-                    <div class="tool-card" onclick="switchTab('math_bicarb')"><h3>Bicarbonate Supplementation</h3><p>HCO₃ dose by base excess or variable distribution.</p></div>
-                    <div class="tool-card" onclick="switchTab('math_nl')"><h3>N:L Ratio + Band %</h3><p>Neutrophil:lymphocyte ratio and band percentage.</p></div>
-                </div>
-            </div>
+            <div id="home_tools"></div>
         </section>
-
-        <!-- MATH CALCULATORS (forms rendered by Calculators.MATH) -->
-        <section id="math_lytes" class="calculator-section math-calc"></section>
-        <section id="math_freewater" class="calculator-section math-calc"></section>
-        <section id="math_nadeficit" class="calculator-section math-calc"></section>
-        <section id="math_adrogue" class="calculator-section math-calc"></section>
-        <section id="math_compensation" class="calculator-section math-calc"></section>
-        <section id="math_aa" class="calculator-section math-calc"></section>
-        <section id="math_bicarb" class="calculator-section math-calc"></section>
-        <section id="math_nl" class="calculator-section math-calc"></section>
 
         <section id="caps" class="calculator-section"><div class="calc-header"><h2>CAPS / sCAPS</h2><button class="reset-btn" onclick="Calculators.AHK.reset('caps')">Reset</button></div><div class="calc-form ported-form" id="caps_form"></div><div id="caps_result" class="result-box hidden"><h3 class="ported-result-title">CAPS Result</h3><p class="ported-result-note">Review the score and interpretation before copying.</p><textarea id="caps_output" class="text-output-box" readonly></textarea><button class="copy-btn" onclick="Calculators.AHK.copy('caps',this)">Copy Results</button></div></section>
 
@@ -1007,51 +852,6 @@
                 <div class="result-row"><span>Index:</span><strong id="fsi_val">--</strong></div>
                 <div id="fsi_interpretation" class="alert-box"></div>
                 <button class="copy-btn" onclick="Calculators.FSI.copy()">Copy Results</button>
-            </div>
-        </section>
-
-        <!-- FENCL ACID-BASE -->
-        <section id="fencl" class="calculator-section">
-            <div class="calc-header">
-                <h2>Fencl Acid-Base Calculator (Canine)</h2>
-                <button class="reset-btn" onclick="Calculators.FENCL.reset()">Reset</button>
-            </div>
-            <div class="calc-form">
-                <p class="ported-result-note">Fencl approach for base excess contributors (dogs only). Unmeasured anions = SBE − total Fencl correction.</p>
-                <div class="calc-grid">
-                    <div class="form-group">
-                        <label>Standard base excess (SBE, mmol/L)</label>
-                        <input type="number" id="fencl_sbe" step="0.1" placeholder="e.g. -12">
-                    </div>
-                    <div class="form-group">
-                        <label>Sodium (Na, mmol/L)</label>
-                        <input type="number" id="fencl_na" step="0.01" placeholder="Ref 148">
-                    </div>
-                    <div class="form-group">
-                        <label>Chloride (Cl, mmol/L)</label>
-                        <input type="number" id="fencl_cl" step="0.01" placeholder="Ref 111">
-                    </div>
-                    <div class="form-group">
-                        <label>Phosphorus (Ph, mg/dL)</label>
-                        <input type="number" id="fencl_ph" step="0.001" placeholder="Ref 3.95">
-                    </div>
-                    <div class="form-group">
-                        <label>Lactate (Lac, mmol/L)</label>
-                        <input type="number" id="fencl_lac" step="0.01" placeholder="e.g. 2.5">
-                    </div>
-                    <div class="form-group">
-                        <label>Albumin (Alb, g/dL)</label>
-                        <input type="number" id="fencl_alb" step="0.01" placeholder="Ref 3.75">
-                    </div>
-                </div>
-                <button class="calculate-btn" onclick="Calculators.FENCL.calculate()">Calculate Unmeasured Anions</button>
-            </div>
-            <div id="fencl_result" class="result-box hidden">
-                <h3 class="ported-result-title" id="fencl_headline"></h3>
-                <p class="ported-result-note">The total Fencl correction is the part of the base excess explained by the measured values (free water/sodium, chloride, phosphorus, lactate, albumin). A negative unmeasured-anion result means unmeasured anions (e.g. ketoacids, uremic acids, ethylene glycol metabolites) are contributing to the acidosis; the more negative, the larger their effect. A result near 0 means the measured values account for the SBE.</p>
-                <textarea id="fencl_text_output" class="text-output-box" readonly></textarea>
-                <button class="copy-btn" id="fencl_copy_summary" onclick="Calculators.FENCL.copy(this)">Copy Unmeasured Anions</button>
-                <button class="copy-btn" onclick="Calculators.FENCL.copyDetails(this)">Copy Detailed Calculation</button>
             </div>
         </section>
 
@@ -1871,8 +1671,9 @@
     </main>
 
     <footer class="app-footer">
-        <div class="app-footer-inner" id="app_footer_meta">
-            Version -- | Last Updated -- | Created by: Joseph Evans, DVM
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
         </div>
     </footer>
 
@@ -1882,57 +1683,9 @@
 
     <!-- SHARED + PAGE JAVASCRIPT -->
     <script src="assets/js/common.js"></script>
+    <script src="assets/js/tools.js"></script>
+    <script src="assets/js/home.js"></script>
     <script>
-    // --- SINGLE-PAGE NAVIGATION (replaced by real pages in the multi-page refactor) ---
-    function switchTab(id) {
-        document.querySelectorAll('.calculator-section').forEach(sec => {
-            sec.classList.remove('active');
-        });
-        document.getElementById(id).classList.add('active');
-        
-        // Handle Back Button Visibility
-        const backBtn = document.getElementById('back-home');
-        if (id === 'home') {
-            backBtn.classList.add('hidden');
-        } else {
-            backBtn.classList.remove('hidden');
-        }
-        
-        // Scroll to top
-        window.scrollTo(0, 0);
-    }
-
-    function goHome() {
-        switchTab('home');
-    }
-
-
-    function openTreatmentBlock(blockId) {
-        switchTab('treatment_contingencies');
-        window.requestAnimationFrame(() => {
-            const block = document.getElementById(blockId);
-            if (!block) return;
-            document.querySelectorAll('#treatment_contingencies .protocol-block').forEach(el => {
-                el.classList.remove('is-focused');
-            });
-            block.classList.add('is-focused');
-            block.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            window.setTimeout(() => {
-                block.classList.remove('is-focused');
-            }, 2200);
-        });
-    }
-
-
-    document.addEventListener('DOMContentLoaded', () => {
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && !document.getElementById('home').classList.contains('active')) {
-                goHome();
-                document.getElementById('tool_search')?.focus();
-            }
-        });
-    });
-
     // --- NUTRITION SUPPORT ---
     (function(){
         const PO_DATA = {
@@ -2922,43 +2675,6 @@
         copy: () => Utils.copy(Calculators.FSI.lastRes, document.querySelector('#fsi .copy-btn'))
     };
 
-    // --- FENCL (Acid-Base) --- logic in src/math.js (PAWSMath.fencl)
-    Calculators.FENCL = {
-        lastSummary: "",
-        lastDetails: "",
-        calculate: () => {
-            Utils.clearError('fencl');
-            try {
-                const r = PAWSMath.fencl({
-                    sbe: Utils.getValue('fencl_sbe'),
-                    na: Utils.getValue('fencl_na'),
-                    cl: Utils.getValue('fencl_cl'),
-                    phos: Utils.getValue('fencl_ph'),
-                    lactate: Utils.getValue('fencl_lac'),
-                    albumin: Utils.getValue('fencl_alb')
-                });
-                document.getElementById('fencl_headline').textContent =
-                    `Unmeasured anions: ${r.formatted.unmeasuredAnions} mmol/L · Total Fencl correction: ${r.formatted.total} mmol/L`;
-                document.getElementById('fencl_text_output').value = r.details;
-                Calculators.FENCL.lastSummary = r.summary;
-                Calculators.FENCL.lastDetails = r.details;
-                Utils.showResult('fencl_result');
-            } catch (e) {
-                Utils.showError('fencl', e.message);
-            }
-        },
-        reset: () => {
-            document.querySelectorAll('#fencl input').forEach(i => i.value = '');
-            document.getElementById('fencl_text_output').value = '';
-            Calculators.FENCL.lastSummary = "";
-            Calculators.FENCL.lastDetails = "";
-            Utils.clearError('fencl');
-            Utils.hideResult('fencl_result');
-        },
-        copy: (btn) => Utils.copy(Calculators.FENCL.lastSummary, btn),
-        copyDetails: (btn) => Utils.copy(Calculators.FENCL.lastDetails, btn)
-    };
-
     // --- SOFA ---
     Calculators.SOFA = {
         calculate: () => {
@@ -3069,208 +2785,6 @@
             Utils.hideResult('rox_result');
         },
         copy: () => Utils.copy(Calculators.ROX.lastRes, document.querySelector('#rox .copy-btn'))
-    };
-
-    // --- MATH CALCULATORS (.math panel) --- logic in src/math.js (PAWSMath)
-    // Each spec: { title, formula, species?, fields, compute(values, species) -> { items, text, details? } }
-    // field: { key, label (string or fn(values)), def?, catDef?, negative?, type?: "select", options?, presets?, visible?: fn(values) }
-    Calculators.MATH = {
-        species: "Dog",
-        last: {},
-        specs: {
-            math_lytes: {
-                title: "Electrolyte Ratios",
-                formula: "Na + Cl: Cl:Na ratio, corrected Cl = Cl × (normal Na ÷ Na)  ·  Na + K: Na:K ratio  ·  Ca + Phos: Ca:Phos ratio, Ca × P product. Fill in any pair.",
-                species: true,
-                fields: [
-                    { key: "na", label: "Na (mEq/L)" },
-                    { key: "cl", label: "Cl (mEq/L)" },
-                    { key: "k", label: "K (mEq/L)" },
-                    { key: "ca", label: "Ca (mg/dL)" },
-                    { key: "phos", label: "Phos (mg/dL)" }
-                ],
-                compute: (v, species) => PAWSMath.electrolyteRatios({ species, ...v })
-            },
-            math_freewater: {
-                title: "Free Water Deficit",
-                formula: "Deficit (L) = BW (kg) × 0.6 × (serum Na ÷ normal Na − 1)",
-                species: true,
-                fields: [
-                    { key: "weight", label: "Body weight (kg)" },
-                    { key: "na", label: "Serum Na (mEq/L)" },
-                    { key: "normalNa", label: "Normal Na (mEq/L)", def: "148", catDef: "156" }
-                ],
-                compute: v => PAWSMath.freeWaterDeficit(v)
-            },
-            math_nadeficit: {
-                title: "Sodium Deficit",
-                formula: "Deficit (mEq) = (target Na − patient Na) × 0.6 × lean BW (kg). 24 h uses your 24 h target; total uses normal Na.",
-                species: true,
-                fields: [
-                    { key: "weight", label: "Lean body weight (kg)" },
-                    { key: "na", label: "Patient Na (mEq/L)" },
-                    { key: "target24h", label: "Target Na at 24 h (mEq/L)" },
-                    { key: "normalNa", label: "Normal Na (mEq/L)", def: "148", catDef: "156" }
-                ],
-                compute: v => PAWSMath.sodiumDeficit(v)
-            },
-            math_adrogue: {
-                title: "Adrogué–Madias",
-                formula: "Δ serum Na per 1 L = (infusate Na + infusate K − serum Na) ÷ (TBW + 1), TBW = 0.6 × BW",
-                fields: [
-                    { key: "weight", label: "Body weight (kg)" },
-                    { key: "na", label: "Serum Na (mEq/L)" },
-                    { key: "fluid", label: "Infusate", type: "select", options: ["0.9% NaCl", "LRS", "Plasma-Lyte A / Normosol-R", "0.45% NaCl", "D5W", "3% NaCl", "7.2% NaCl", "Custom"],
-                      presets: name => PAWSMath.INFUSATES[name] ? { infusateNa: PAWSMath.INFUSATES[name].na, infusateK: PAWSMath.INFUSATES[name].k } : null },
-                    { key: "infusateNa", label: "Infusate Na (mEq/L)" },
-                    { key: "infusateK", label: "Infusate K (mEq/L)" },
-                    { key: "desiredChange", label: "Desired Na change (mEq/L, optional)", negative: true }
-                ],
-                compute: v => PAWSMath.adrogueMadias(v)
-            },
-            math_compensation: {
-                title: "Blood Gas Compensation (Canine)",
-                formula: "Normal midpoint: PCO₂ 35 mmHg | HCO₃⁻ 24 mmol/L. Metabolic: expected PCO₂ = 35 − (24 − HCO₃⁻) × 0.7 (±3). Respiratory: expected HCO₃⁻ = 24 − (35 − PCO₂) × factor (±2); acute 0.15 acidosis / 0.25 alkalosis, chronic 0.35 / 0.55.",
-                fields: [
-                    { key: "mode", label: "Primary disorder", type: "select", options: [["metabolic", "Primary metabolic"], ["respiratory", "Primary respiratory"]] },
-                    { key: "phase", label: "Respiratory course", type: "select", options: [["acute", "Acute"], ["chronic", "Chronic"]], visible: v => v.mode === "respiratory" },
-                    { key: "primary", label: v => v.mode === "respiratory" ? "Primary PCO₂ (mmHg)" : "Primary HCO₃⁻ (mmol/L)" },
-                    { key: "measured", label: v => v.mode === "respiratory" ? "Measured HCO₃⁻ (mmol/L)" : "Measured PCO₂ (mmHg)" }
-                ],
-                compute: v => {
-                    if (v.primary === null || v.measured === null) return { items: [], text: "" };
-                    try {
-                        const r = PAWSMath.acidBaseCompensation(v);
-                        return { items: [{ kind: "result", text: r.summary }], text: r.summary, details: r.details };
-                    } catch (e) {
-                        return { items: [{ kind: "note", text: e.message }], text: "" };
-                    }
-                }
-            },
-            math_aa: {
-                title: "A–a Gradient",
-                formula: "PAO₂ = FiO₂ × (Patm − 47) − PaCO₂ ÷ R; A–a = PAO₂ − PaO₂. Room air at sea level ≈ 150 − PaCO₂ ÷ 0.8",
-                fields: [
-                    { key: "fio2Percent", label: "FiO₂ (%)", def: "21" },
-                    { key: "patm", label: "Barometric pressure (mmHg)", def: "760" },
-                    { key: "r", label: "Respiratory quotient (R)", def: "0.8" },
-                    { key: "paco2", label: "PaCO₂ (mmHg)" },
-                    { key: "pao2", label: "PaO₂ (mmHg)" }
-                ],
-                compute: v => PAWSMath.aaGradient(v)
-            },
-            math_bicarb: {
-                title: "Bicarbonate Supplementation",
-                formula: "Base excess: |BE| × BW × 0.3. Variable distribution: BW × (0.36 + 2.44 ÷ current HCO₃) × Δ HCO₃. 8.4% NaHCO₃ = 1 mEq/mL",
-                fields: [
-                    { key: "weight", label: "Body weight (kg)" },
-                    { key: "baseExcess", label: "Base excess (mEq/L, e.g. -12)", negative: true },
-                    { key: "hco3", label: "Current HCO₃ (mEq/L)" },
-                    { key: "targetHco3", label: "Target HCO₃ (mEq/L)" }
-                ],
-                compute: v => PAWSMath.bicarbonate(v)
-            },
-            math_nl: {
-                title: "N:L Ratio + Band %",
-                formula: "N:L = neutrophils ÷ lymphocytes; Band % = bands ÷ WBC × 100. Use absolute counts in the same units.",
-                fields: [
-                    { key: "neutrophils", label: "Neutrophils (absolute)" },
-                    { key: "lymphocytes", label: "Lymphocytes (absolute)" },
-                    { key: "wbc", label: "WBC (total)" },
-                    { key: "bands", label: "Bands (absolute)" }
-                ],
-                compute: v => PAWSMath.neutrophilLymphocyte(v)
-            }
-        },
-        esc: s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])),
-        defaultFor: (field) => (Calculators.MATH.species === "Cat" && field.catDef !== undefined) ? field.catDef : (field.def ?? ""),
-        render: (id) => {
-            const M = Calculators.MATH, spec = M.specs[id], section = document.getElementById(id);
-            const controls = spec.fields.map(f => {
-                const ctrlId = `${id}_${f.key}`;
-                let control;
-                if (f.type === "select") {
-                    control = `<select id="${ctrlId}">${f.options.map(o => {
-                        const [value, text] = Array.isArray(o) ? o : [o, o];
-                        return `<option value="${M.esc(value)}">${M.esc(text)}</option>`;
-                    }).join('')}</select>`;
-                } else {
-                    control = `<input type="number" step="any" inputmode="decimal" id="${ctrlId}" value="${M.esc(M.defaultFor(f))}">`;
-                }
-                return `<div class="form-group" id="${ctrlId}_group"><label for="${ctrlId}" id="${ctrlId}_label"></label>${control}</div>`;
-            }).join('');
-            const speciesRow = spec.species ? `<div class="form-group"><label>Species</label><div class="mode-buttons">${["Dog", "Cat"].map(s =>
-                `<button class="mode-btn" type="button" data-species="${s}" onclick="Calculators.MATH.setSpecies('${id}','${s}')">${s}</button>`).join('')}</div></div>` : "";
-            section.innerHTML = `<div class="calc-header"><h2 tabindex="-1">${M.esc(spec.title)}</h2><button class="reset-btn" onclick="Calculators.MATH.reset('${id}')">Reset</button></div>
-                <div class="calc-form"><p class="ported-result-note math-formula">${M.esc(spec.formula)}</p>${speciesRow}<div class="calc-grid">${controls}</div></div>
-                <div id="${id}_result" class="result-box" role="status" aria-live="polite"><h3 class="ported-result-title">Result</h3>
-                <textarea id="${id}_output" class="text-output-box" readonly></textarea>
-                <button class="copy-btn" onclick="Calculators.MATH.copy('${id}', this)">Copy Results</button></div>`;
-            spec.fields.forEach(f => {
-                const el = document.getElementById(`${id}_${f.key}`);
-                el.addEventListener(f.type === "select" ? "change" : "input", () => {
-                    if (f.presets) M.applyPreset(id, f);
-                    M.refresh(id);
-                });
-            });
-            spec.fields.filter(f => f.presets).forEach(f => M.applyPreset(id, f));
-            M.syncSpecies(id);
-            M.refresh(id);
-        },
-        applyPreset: (id, field) => {
-            const preset = field.presets(document.getElementById(`${id}_${field.key}`).value);
-            if (!preset) return;
-            Object.entries(preset).forEach(([key, value]) => { document.getElementById(`${id}_${key}`).value = value; });
-        },
-        syncSpecies: (id) => {
-            document.querySelectorAll(`#${id} .mode-btn[data-species]`).forEach(btn => {
-                const active = btn.dataset.species === Calculators.MATH.species;
-                btn.classList.toggle('active', active);
-                btn.setAttribute('aria-pressed', String(active));
-            });
-        },
-        // Species is remembered across the math calculators for this page session (memory only).
-        setSpecies: (id, species) => {
-            const M = Calculators.MATH;
-            M.species = species;
-            M.specs[id].fields.filter(f => f.catDef !== undefined).forEach(f => {
-                document.getElementById(`${id}_${f.key}`).value = M.defaultFor(f);
-            });
-            M.syncSpecies(id);
-            M.refresh(id);
-        },
-        values: (id) => {
-            const values = {};
-            Calculators.MATH.specs[id].fields.forEach(f => {
-                const el = document.getElementById(`${id}_${f.key}`);
-                if (f.type === "select") { values[f.key] = el.value; return; }
-                const n = el.value.trim() === "" ? null : Number(el.value);
-                values[f.key] = (n === null || !Number.isFinite(n) || (n < 0 && !f.negative)) ? null : n;
-            });
-            return values;
-        },
-        refresh: (id) => {
-            const M = Calculators.MATH, spec = M.specs[id], v = M.values(id);
-            spec.fields.forEach(f => {
-                document.getElementById(`${id}_${f.key}_label`).textContent = typeof f.label === "function" ? f.label(v) : f.label;
-                if (f.visible) document.getElementById(`${id}_${f.key}_group`).classList.toggle('hidden', !f.visible(v));
-            });
-            const r = spec.compute(v, M.species);
-            const shown = r.items.map(item => item.kind === "note" ? `Note: ${item.text}` : item.text).join("\n");
-            document.getElementById(`${id}_output`).value = (shown || "(fill in the values above)") + (r.details ? `\n\n${r.details}` : "");
-            M.last[id] = r.text;
-            const copyBtn = document.querySelector(`#${id} .copy-btn`);
-            copyBtn.disabled = !r.text;
-        },
-        reset: (id) => {
-            Calculators.MATH.render(id);
-            document.querySelector(`#${id} input`)?.focus();
-        },
-        copy: (id, btn) => {
-            const text = Calculators.MATH.last[id];
-            if (text) Utils.copy(text, btn);
-        },
-        init: () => Object.keys(Calculators.MATH.specs).forEach(Calculators.MATH.render)
     };
 
     // --- ATT ---
@@ -4101,9 +3615,9 @@ Maintenance Instructions:
 
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
+        PAWSHome.init();
         Calculators.AHK.render();
-        Calculators.MATH.init();
-        enhanceAccessibility();
+        initPage();
         initHomeSearch();
         Calculators.NutritionSupport.init();
         Calculators.Consent.init();
@@ -4117,10 +3631,6 @@ Maintenance Instructions:
         Calculators.DOGiBAT.reset();
         Calculators.RuleOf20.init();
         Utils.hideResult('k_supp_result');
-        const footer = document.getElementById('app_footer_meta');
-        if (footer) {
-            footer.innerText = `Version ${APP_META.version} | Last Updated ${APP_META.lastUpdated} | ${APP_META.signature}`;
-        }
     });
     </script>
 </body>

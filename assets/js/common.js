@@ -153,3 +153,13 @@ function enhanceAccessibility() {
 
 }
 
+
+// Call once a page has rendered its tool forms: fills in the footer version line
+// and applies the accessibility enhancements to the finished page.
+function initPage() {
+    const footer = document.getElementById('app_footer_meta');
+    if (footer) {
+        footer.innerText = `Version ${APP_META.version} | Last Updated ${APP_META.lastUpdated} | ${APP_META.signature}`;
+    }
+    enhanceAccessibility();
+}

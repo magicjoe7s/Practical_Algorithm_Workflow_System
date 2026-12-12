@@ -1,0 +1,79 @@
+// The one list of PAWS tools. The home page cards and search are built from it,
+// and tests check that every tool with a `page` has that file (and every page in
+// tools/ is listed here).
+//
+// A tool either has its own page (`page`, relative to the site root) or, until it
+// is moved, lives as a section of index.html (`section`, optionally `block` for a
+// treatment-contingency subsection).
+(function (root, factory) {
+    const api = factory();
+    if (typeof module === "object" && module.exports) {
+        module.exports = api;
+    }
+    root.PAWS_TOOLS = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+    "use strict";
+
+    const categories = [
+        { key: "intake", title: "Intake Tools", nav: "Intake" },
+        { key: "hospital", title: "Calculators for Hospitalized Patients", nav: "Hospital" },
+        { key: "treatment", title: "Treatment Sheet Contingencies", nav: "Treatment" },
+        { key: "prognostic", title: "Prognostic Calculators", nav: "Prognostic" },
+        { key: "math", title: "Math Calculators", nav: "Math" }
+    ];
+
+    const tools = [
+        { id: "consent", category: "intake", section: "consent", title: "Informed Consent", description: "Generate complication text for informed consent documentation." },
+        { id: "hosplan", category: "intake", section: "hosplan", title: "Hospitalization Plan", description: "Build a treatment and diagnostic plan for hospitalized patients." },
+        { id: "outpatient_meds", category: "intake", section: "outpatient_meds", title: "Outpatient Medications", description: "Generate discharge medication instructions with side effects and timing." },
+
+        { id: "nutrition_support", category: "hospital", section: "nutrition_support", title: "Nutrition Support", description: "Switch between PO feeding and tube feeding workflows in one calculator." },
+        { id: "fluids", category: "hospital", section: "fluids", title: "Fluid Rate", description: "Calculate maintenance and replacement fluid rates." },
+        { id: "sedation", category: "hospital", section: "sedation", title: "Sedation Protocol", description: "Generate weight-based sedation protocols with mg/mcg totals." },
+        { id: "vampire", category: "hospital", section: "vampire", title: "Blood Draw Volume", description: "Calculate safe blood draw limits and estimate cumulative blood loss from testing." },
+        { id: "bsa", category: "hospital", section: "bsa", title: "BSA Calculator", description: "Estimate body surface area by species and weight, with quick chart lookup." },
+        { id: "edd", category: "hospital", section: "edd", title: "EDD (LVDd)", description: "Estimate normal LVDd range by weight (optional measured EDD)." },
+        { id: "phs", category: "hospital", section: "phs", title: "Pulmonary Hypertension Score", description: "Score five focused cardiac ultrasound domains using clearly defined findings." },
+
+        { id: "treatment_contingencies", category: "treatment", section: "treatment_contingencies", title: "Treatment Sheet Contingencies", description: "Insulin, potassium, pressor, and heparin CRI protocols." },
+        { id: "tx_insulin", category: "treatment", section: "treatment_contingencies", block: "tx_insulin", title: "Insulin Monitoring", description: "Open insulin monitoring protocols directly." },
+        { id: "tx_potassium_table", category: "treatment", section: "treatment_contingencies", block: "tx_potassium_table", title: "Potassium Table", description: "Jump straight to the potassium supplementation reference table." },
+        { id: "tx_potassium_calc", category: "treatment", section: "treatment_contingencies", block: "tx_potassium_calc", title: "Potassium Calculator", description: "Open the potassium supplementation calculator directly." },
+        { id: "tx_pressor", category: "treatment", section: "treatment_contingencies", block: "tx_pressor", title: "Pressor Monitoring", description: "Jump to the norepinephrine sliding-scale instructions." },
+        { id: "tx_amlodipine", category: "treatment", section: "treatment_contingencies", block: "tx_amlodipine", title: "Amlodipine Loading", description: "Open the hypertension loading and maintenance guidance." },
+        { id: "tx_heparin", category: "treatment", section: "treatment_contingencies", block: "tx_heparin", title: "Heparin CRI", description: "Jump directly to the heparin titration protocol." },
+        { id: "tx_urine_output", category: "treatment", section: "treatment_contingencies", block: "tx_urine_output", title: "Urine Output", description: "Open the urine output contingency and prompt for the interval." },
+        { id: "tx_pain_score", category: "treatment", section: "treatment_contingencies", block: "tx_pain_score", title: "Pain Score", description: "Jump directly to the pain score contingency." },
+
+        { id: "caps", category: "prognostic", section: "caps", title: "CAPS / sCAPS", description: "Canine acute pancreatitis severity scoring." },
+        { id: "snakebite", category: "prognostic", section: "snakebite", title: "Snake Bite Severity", description: "Six-domain envenomation severity assessment." },
+        { id: "sirs", category: "prognostic", section: "sirs", title: "SIRS", description: "Species-specific canine and feline SIRS screening." },
+        { id: "compass", category: "prognostic", section: "compass", title: "COMPASS Heat Illness", description: "Canine heat-related illness grading and temperature modifier." },
+        { id: "lepto", category: "prognostic", section: "lepto", title: "Leptospirosis Criteria", description: "ACVIM clinical, probable, and confirmed case definition." },
+        { id: "duke", category: "prognostic", section: "duke", title: "Modified Duke Criteria", description: "Definite, possible, or rejected endocarditis classification." },
+        { id: "sepsis", category: "prognostic", section: "sepsis", title: "Sepsis Assessment", description: "Eight-system organ dysfunction and septic-shock concern." },
+        { id: "apple", category: "prognostic", section: "apple", title: "APPLE Score", description: "Acute Patient Physiologic and Laboratory Evaluation (Fast & Full models)." },
+        { id: "glasgow", category: "prognostic", section: "glasgow", title: "Glasgow Coma Scale", description: "Modified scale for assessing level of consciousness." },
+        { id: "sofa", category: "prognostic", section: "sofa", title: "SOFA Score", description: "Sequential Organ Failure Assessment for sepsis." },
+        { id: "rox", category: "prognostic", section: "rox", title: "ROX Score", description: "HFNO failure prediction using S/F or P/F ratio and RR." },
+        { id: "fsi", category: "prognostic", section: "fsi", title: "Feline Shock Index", description: "Evaluate shock status in cats (HR/SBP)." },
+        { id: "att", category: "prognostic", section: "att", title: "Animal Trauma Triage", description: "Score perfusion, cardiac, respiratory, and other systems." },
+        { id: "dogibat", category: "prognostic", section: "dogibat", title: "DOGiBAT Score", description: "Canine ITP bleeding assessment with site-by-site severity scoring." },
+        { id: "rule_of_20", category: "prognostic", section: "rule_of_20", title: "Kirby's Rule of 20", description: "Checklist for critical care patient review." },
+
+        { id: "electrolyte-ratios", category: "math", page: "tools/electrolyte-ratios.html", title: "Electrolyte Ratios", description: "Cl:Na ratio, corrected Cl, Na:K, Ca:Phos ratio, and Ca x P product." },
+        { id: "free-water-deficit", category: "math", page: "tools/free-water-deficit.html", title: "Free Water Deficit", description: "Free water deficit from body weight and serum sodium." },
+        { id: "sodium-deficit", category: "math", page: "tools/sodium-deficit.html", title: "Sodium Deficit", description: "24-hour and total sodium deficit for hyponatremia." },
+        { id: "adrogue-madias", category: "math", page: "tools/adrogue-madias.html", title: "Adrogué–Madias", description: "Expected change in serum Na per liter of infusate." },
+        { id: "fencl", category: "math", page: "tools/fencl.html", title: "Fencl Acid-Base", description: "Fencl corrections (canine) and unmeasured anions from SBE." },
+        { id: "blood-gas-compensation", category: "math", page: "tools/blood-gas-compensation.html", title: "Blood Gas Compensation", description: "Expected canine metabolic or respiratory compensation." },
+        { id: "aa-gradient", category: "math", page: "tools/aa-gradient.html", title: "A–a Gradient", description: "Alveolar PAO₂ and alveolar–arterial oxygen gradient." },
+        { id: "bicarbonate", category: "math", page: "tools/bicarbonate.html", title: "Bicarbonate Supplementation", description: "HCO₃ dose by base excess or variable distribution." },
+        { id: "nl-ratio", category: "math", page: "tools/nl-ratio.html", title: "N:L Ratio + Band %", description: "Neutrophil:lymphocyte ratio and band percentage." }
+    ];
+
+    return Object.freeze({
+        categories: Object.freeze(categories.map(c => Object.freeze(c))),
+        tools: Object.freeze(tools.map(t => Object.freeze(t)))
+    });
+});
