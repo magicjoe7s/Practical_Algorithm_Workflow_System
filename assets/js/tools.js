@@ -27,12 +27,12 @@
         { id: "hosplan", category: "intake", section: "hosplan", title: "Hospitalization Plan", description: "Build a treatment and diagnostic plan for hospitalized patients." },
         { id: "outpatient_meds", category: "intake", section: "outpatient_meds", title: "Outpatient Medications", description: "Generate discharge medication instructions with side effects and timing." },
 
-        { id: "nutrition_support", category: "hospital", section: "nutrition_support", title: "Nutrition Support", description: "Switch between PO feeding and tube feeding workflows in one calculator." },
-        { id: "fluids", category: "hospital", section: "fluids", title: "Fluid Rate", description: "Calculate maintenance and replacement fluid rates." },
-        { id: "sedation", category: "hospital", section: "sedation", title: "Sedation Protocol", description: "Generate weight-based sedation protocols with mg/mcg totals." },
-        { id: "vampire", category: "hospital", section: "vampire", title: "Blood Draw Volume", description: "Calculate safe blood draw limits and estimate cumulative blood loss from testing." },
-        { id: "bsa", category: "hospital", section: "bsa", title: "BSA Calculator", description: "Estimate body surface area by species and weight, with quick chart lookup." },
-        { id: "edd", category: "hospital", section: "edd", title: "EDD (LVDd)", description: "Estimate normal LVDd range by weight (optional measured EDD)." },
+        { id: "nutrition_support", category: "hospital", page: "tools/nutrition-support.html", title: "Nutrition Support", description: "Switch between PO feeding and tube feeding workflows in one calculator." },
+        { id: "fluids", category: "hospital", page: "tools/fluid-rate.html", title: "Fluid Rate", description: "Calculate maintenance and replacement fluid rates." },
+        { id: "sedation", category: "hospital", page: "tools/sedation-protocol.html", title: "Sedation Protocol", description: "Generate weight-based sedation protocols with mg/mcg totals." },
+        { id: "vampire", category: "hospital", page: "tools/blood-draw-volume.html", title: "Blood Draw Volume", description: "Calculate safe blood draw limits and estimate cumulative blood loss from testing." },
+        { id: "bsa", category: "hospital", page: "tools/bsa.html", title: "BSA Calculator", description: "Estimate body surface area by species and weight, with quick chart lookup." },
+        { id: "edd", category: "hospital", page: "tools/edd.html", title: "EDD (LVDd)", description: "Estimate normal LVDd range by weight (optional measured EDD)." },
         { id: "phs", category: "hospital", page: "tools/pulmonary-hypertension-score.html", title: "Pulmonary Hypertension Score", description: "Score five focused cardiac ultrasound domains using clearly defined findings." },
 
         { id: "treatment_contingencies", category: "treatment", section: "treatment_contingencies", title: "Treatment Sheet Contingencies", description: "Insulin, potassium, pressor, and heparin CRI protocols." },

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate maintenance and replacement fluid rates.">
+    <meta name="theme-color" content="#1B5E20">
+    <title>Fluid Rate - PAWS</title>
+    <link rel="stylesheet" href="../assets/css/paws.css">
+</head>
+<body>
+    <a class="skip-link" href="#content-area">Skip to tool</a>
+
+    <header class="app-header">
+        <div class="header-left">
+            <a id="back-home" class="back-btn" href="../index.html">← Home</a>
+            <p class="app-title"><a href="../index.html">NCSU (Network for Clinical Support &amp; Utility)</a></p>
+        </div>
+        <nav class="site-nav" aria-label="Tool categories">
+            <a href="../index.html#cat-intake">Intake</a>
+            <a href="../index.html#cat-hospital">Hospital</a>
+            <a href="../index.html#cat-treatment">Treatment</a>
+            <a href="../index.html#cat-prognostic">Prognostic</a>
+            <a href="../index.html#cat-math">Math</a>
+        </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> ›
+        <a href="../index.html#cat-hospital">Calculators for Hospitalized Patients</a> ›
+        <span aria-current="page">Fluid Rate</span>
+    </nav>
+
+    <main id="content-area">
+        <section id="fluids" class="calculator-section active">
+            <div class="calc-header">
+                <h2>Fluid Rate Calculator</h2>
+                <button class="reset-btn" onclick="Calculators.Fluids.reset()">Reset</button>
+            </div>
+            <div class="calc-form">
+                <div class="form-group">
+                    <label>Health Status</label>
+                    <select id="flu_health">
+                        <option value="Healthy">Healthy</option>
+                        <option value="Sick">Sick</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Species</label>
+                    <select id="flu_species">
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="flu_weight" placeholder="e.g. 5.0" step="0.1">
+                </div>
+                
+                <button class="calculate-btn" onclick="Calculators.Fluids.calculate()">Calculate Rate</button>
+            </div>
+            
+            <div id="flu_result" class="result-box hidden">
+                <h3 style="margin-bottom:0.5rem; color:var(--primary);">Results</h3>
+                <textarea id="flu_text_output" class="text-output-box" readonly></textarea>
+                <button class="copy-btn" onclick="Calculators.Fluids.copy()">Copy Results</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span class="footer-privacy">Local-only: calculations stay in this browser. Nothing you enter is uploaded or saved.</span>
+            <span id="app_footer_meta">Version -- | Last Updated -- | Created by: Joseph Evans, DVM</span>
+        </div>
+    </footer>
+
+    <script src="../src/calculators.js"></script>
+    <script src="../src/sepsis.js"></script>
+    <script src="../src/math.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/pages/fluid-rate.js"></script>
+</body>
+</html>
