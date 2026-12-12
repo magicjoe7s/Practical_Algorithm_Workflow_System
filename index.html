@@ -13,7 +13,6 @@
 
     <header class="app-header">
         <div class="header-left">
-            <a id="back-home" class="back-btn hidden" href="#home">← Home</a>
             <h1 class="app-title"><a href="index.html">NCSU (Network for Clinical Support &amp; Utility)</a></h1>
         </div>
         <nav class="site-nav" aria-label="Tool categories">
@@ -26,9 +25,7 @@
     </header>
 
     <main id="content-area">
-        
-        <!-- DASHBOARD (HOME) -->
-        <section id="home" class="calculator-section active" style="background:transparent; box-shadow:none; border:none; padding:0;">
+        <section id="home" class="home-page">
             <div class="welcome-header">
                 <h2>PAWS (Practical Algorithm &amp; Workflow System)</h2>
                 <p>Select a tool to begin</p>
@@ -42,10 +39,10 @@
                 </div>
                 <p id="tool_search_empty" class="search-empty hidden">No tools match that search.</p>
             </div>
-            
+
+            <!-- Tool cards are built from assets/js/tools.js -->
             <div id="home_tools"></div>
         </section>
-
     </main>
 
     <footer class="app-footer">
@@ -55,22 +52,9 @@
         </div>
     </footer>
 
-    <script src="src/sepsis.js"></script>
-    <script src="src/calculators.js"></script>
-    <script src="src/math.js"></script>
-
-    <!-- SHARED + PAGE JAVASCRIPT -->
     <script src="assets/js/common.js"></script>
     <script src="assets/js/tools.js"></script>
     <script src="assets/js/home.js"></script>
-    <script>
-    // Initialize
-    document.addEventListener('DOMContentLoaded', () => {
-        PAWSHome.init();
-        initPage();
-        initHomeSearch();
-    });
-    </script>
 </body>
 </html>
 

@@ -3,8 +3,8 @@
 // when opened directly from disk.
 window.Calculators = window.Calculators || {};
 const APP_META = {
-    version: "1.5.0",
-    lastUpdated: "2026-09-20",
+    version: "1.6.0",
+    lastUpdated: "2026-12-12",
     signature: "Created by: Joseph Evans, DVM"
 };
 
@@ -164,8 +164,7 @@ function initPage() {
     enhanceAccessibility();
 }
 
-// Back/home buttons inside tool markup. (index.html replaces this while some
-// tools still live there; see assets/js/home.js.)
+// Back/home buttons inside tool markup (e.g. Treatment Sheet Contingencies).
 function goHome() {
     const home = document.querySelector('.app-title a');
     window.location.href = home ? home.getAttribute('href') : 'index.html';

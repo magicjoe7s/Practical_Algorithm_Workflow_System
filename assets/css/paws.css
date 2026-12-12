@@ -931,3 +931,4 @@ a.back-btn { text-decoration: none; white-space: nowrap; flex-shrink: 0; }
     .app-header { padding: 0.6rem 1rem; }
     .breadcrumb { padding: 0 1rem; margin-bottom: -0.25rem; }
 }
+.home-page { animation: fadeIn 0.3s ease; }

@@ -9,7 +9,7 @@ const sitePages = ["index.html", ...toolPages];
 const read = file => fs.readFileSync(file, "utf8");
 const index = read("index.html");
 
-test("every tool has a unique id, a known category, and exactly one location", () => {
+test("every tool has a unique id, a known category, and a page", () => {
     const ids = new Set();
     const categoryKeys = new Set(categories.map(c => c.key));
     for (const tool of tools) {
@@ -17,7 +17,7 @@ test("every tool has a unique id, a known category, and exactly one location", (
         ids.add(tool.id);
         assert.ok(categoryKeys.has(tool.category), `${tool.id} has unknown category ${tool.category}`);
         assert.ok(tool.title && tool.description, `${tool.id} needs a title and description`);
-        assert.ok(Boolean(tool.page) !== Boolean(tool.section), `${tool.id} needs either a page or a section`);
+        assert.ok(tool.page && tool.page.startsWith("tools/"), `${tool.id} needs a page in tools/`);
     }
 });
 
@@ -27,13 +27,6 @@ test("every listed page exists, and every page in tools/ is listed", () => {
     for (const page of toolPages) assert.ok(listed.includes(page), `${page} is not in assets/js/tools.js`);
 });
 
-test("tools still inside index.html point at sections and blocks that exist", () => {
-    for (const tool of tools.filter(t => t.section)) {
-        assert.match(index, new RegExp(`<section id="${tool.section}"`), `${tool.id}: section ${tool.section} missing`);
-        if (tool.block) assert.match(index, new RegExp(`id="${tool.block}"`), `${tool.id}: block ${tool.block} missing`);
-    }
-});
-
 test("links into a page section point at an element that exists", () => {
     for (const tool of tools.filter(t => t.page && t.page.includes("#"))) {
         const [file, id] = tool.page.split("#");
@@ -41,11 +34,11 @@ test("links into a page section point at an element that exists", () => {
     }
 });
 
-test("moved tools no longer have a section in index.html", () => {
-    for (const page of toolPages) {
-        const ids = [...read(page).matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-        for (const id of ids) assert.doesNotMatch(index, new RegExp(`<section id="${id}"`), `${id} is in both ${page} and index.html`);
-    }
+test("index.html is only the home page", () => {
+    assert.doesNotMatch(index, /class="calculator-section/, "tool sections belong in tools/ pages");
+    const scripts = [...index.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(scripts, ["assets/js/common.js", "assets/js/tools.js", "assets/js/home.js"]);
+    assert.doesNotMatch(index, /<script(?![^>]*\bsrc=)[^>]*>/, "no inline scripts on the home page");
 });
 
 const navLinks = (html, file) => {

@@ -1,10 +1,10 @@
 // The one list of PAWS tools. The home page cards and search are built from it,
-// and tests check that every tool with a `page` has that file (and every page in
-// tools/ is listed here).
+// and tests check that every listed page exists and every page in tools/ is listed.
 //
-// A tool either has its own page (`page`, relative to the site root) or, until it
-// is moved, lives as a section of index.html (`section`, optionally `block` for a
-// treatment-contingency subsection).
+// page: path from the site root. A "#id" suffix links into a section of a page
+// (e.g. one protocol on the treatment contingencies page).
+// To add a tool: add its page in tools/ (copy an existing one), add its code in
+// assets/js/pages/, then add an entry here.
 (function (root, factory) {
     const api = factory();
     if (typeof module === "object" && module.exports) {
